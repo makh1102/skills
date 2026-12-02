@@ -1,0 +1,3 @@
+interface:
+  display_name: "Linear Ticket"
+  short_description: "Create a small Linear ticket and fix BugBuster lint"
