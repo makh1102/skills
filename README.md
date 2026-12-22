@@ -23,3 +23,16 @@ For a pre-implementation interview, install [Matt Pocock’s grill-me](https://g
 ```sh
 npx skills add mattpocock/skills -a codex -g --skill grill-me
 ```
+
+## Deep design reviews with Codex
+
+For deep design reviews with `$coding`, install [software-design-philosophy](https://github.com/wondelai/skills/tree/main/software-design-philosophy) separately. The five-skill install above does not include it. Run this once per machine.
+
+```sh
+npx skills add wondelai/skills -a codex -g --skill software-design-philosophy
+```
+
+In a new Codex thread, try either prompt.
+
+- **Review only** — `$software-design-philosophy Review the current diff for complexity leaking across module boundaries. Point to concrete examples and suggest simpler interfaces. Leave the code unchanged.`
+- **Implement and review** — `$coding Implement the agreed change, then use $software-design-philosophy for a deep design review. Fix in-scope findings and rerun the affected tests.`
