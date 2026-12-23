@@ -1,6 +1,6 @@
 # Skills
 
-Install all five skills globally for Codex with the skills CLI.
+Install the five coding skills globally for Codex with the skills CLI.
 
 ```sh
 npx skills add makh1102/skills -a codex -g --skill coding explore-ui investigate handoff linear-ticket
@@ -15,8 +15,15 @@ To install just one, keep only its name after `--skill`.
 | [coding](coding/SKILL.md) | `$coding` Implement option B and verify that it survives a reload. |
 | [handoff](handoff/SKILL.md) | `$handoff` Prepare a brief for the next thread. |
 | [linear-ticket](linear-ticket/SKILL.md) | `$linear-ticket` File a ticket for the missing empty state. |
+| [video-editor](video-editor/SKILL.md) | `/video-editor` Tighten this screen recording and replace my voice. |
 
 Interactive previews use T3 Code when available. Ticket creation requires Linear access.
+
+`video-editor` turns a screen recording into a shorter walkthrough with an AI voice and optional drawings. It runs locally on macOS and downloads its speech models on first use. Install it for Claude Code:
+
+```sh
+npx skills add makh1102/skills -a claude-code -g --skill video-editor
+```
 
 For a pre-implementation interview, install [Matt Pocock’s grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) separately.
 
@@ -26,7 +33,7 @@ npx skills add mattpocock/skills -a codex -g --skill grill-me
 
 ## Deep design reviews with Codex
 
-For deep design reviews with `$coding`, install [software-design-philosophy](https://github.com/wondelai/skills/tree/main/software-design-philosophy) separately. The five-skill install above does not include it. Run this once per machine.
+For deep design reviews with `$coding`, install [software-design-philosophy](https://github.com/wondelai/skills/tree/main/software-design-philosophy) separately. The install above does not include it. Run this once per machine.
 
 ```sh
 npx skills add wondelai/skills -a codex -g --skill software-design-philosophy
