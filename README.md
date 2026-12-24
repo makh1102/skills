@@ -1,9 +1,9 @@
 # Skills
 
-Install the five coding skills globally for Codex with the skills CLI.
+Install the six coding skills globally for Codex with the skills CLI.
 
 ```sh
-npx skills add makh1102/skills -a codex -g --skill coding explore-ui investigate handoff linear-ticket
+npx skills add makh1102/skills -a codex -g --skill coding explore-ui investigate handoff linear-ticket pr-description
 ```
 
 To install just one, keep only its name after `--skill`.
@@ -15,9 +15,10 @@ To install just one, keep only its name after `--skill`.
 | [coding](coding/SKILL.md) | `$coding` Implement option B and verify that it survives a reload. |
 | [handoff](handoff/SKILL.md) | `$handoff` Prepare a brief for the next thread. |
 | [linear-ticket](linear-ticket/SKILL.md) | `$linear-ticket` File a ticket for the missing empty state. |
+| [pr-description](pr-description/SKILL.md) | `$pr-description` Write the description of my current PR. |
 | [video-editor](video-editor/SKILL.md) | `/video-editor` Tighten this screen recording and replace my voice. |
 
-Interactive previews use T3 Code when available. Ticket creation requires Linear access.
+Interactive previews use T3 Code when available. Ticket creation requires Linear access. `pr-description` needs the GitHub CLI (`gh`), signed in.
 
 `video-editor` turns a screen recording into a shorter walkthrough with an AI voice and optional drawings. It runs locally on macOS and downloads its speech models on first use. Install it for Claude Code:
 
