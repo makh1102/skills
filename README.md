@@ -17,6 +17,7 @@ To install just one, keep only its name after `--skill`.
 | [linear-ticket](linear-ticket/SKILL.md) | `$linear-ticket` File a ticket for the missing empty state. |
 | [pr-description](pr-description/SKILL.md) | `$pr-description` Write the description of my current PR. |
 | [video-editor](video-editor/SKILL.md) | `/video-editor` Tighten this screen recording and replace my voice. |
+| [orchestration-mode](orchestration-mode/SKILL.md) | `/orchestration-mode model:codex/gpt-6.2-sol` Build the settings page. |
 
 Interactive previews use T3 Code when available. Ticket creation requires Linear access. `pr-description` needs the GitHub CLI (`gh`), signed in.
 
@@ -24,6 +25,12 @@ Interactive previews use T3 Code when available. Ticket creation requires Linear
 
 ```sh
 npx skills add makh1102/skills -a claude-code -g --skill video-editor
+```
+
+`orchestration-mode` makes the model you talk to manage and review agents of another model. It needs T3 Code, which provides the delegation tools and the model tag. Install it for Claude Code:
+
+```sh
+npx skills add makh1102/skills -a claude-code -g --skill orchestration-mode
 ```
 
 For a pre-implementation interview, install [Matt Pocock’s grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) separately.
