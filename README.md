@@ -1,9 +1,9 @@
 # Skills
 
-Install the six coding skills globally for Codex with the skills CLI.
+Install the main skills globally for Codex with the skills CLI.
 
 ```sh
-npx skills add makh1102/skills -a codex -g --skill coding explore-ui investigate handoff linear-ticket pr-description
+npx skills add makh1102/skills -a codex -g --skill coding explore-ui investigate handoff linear-ticket pr-description challenge-me
 ```
 
 To install just one, keep only its name after `--skill`.
@@ -16,6 +16,7 @@ To install just one, keep only its name after `--skill`.
 | [handoff](handoff/SKILL.md) | `$handoff` Prepare a brief for the next thread. |
 | [linear-ticket](linear-ticket/SKILL.md) | `$linear-ticket` File a ticket for the missing empty state. |
 | [pr-description](pr-description/SKILL.md) | `$pr-description` Write the description of my current PR. |
+| [challenge-me](challenge-me/SKILL.md) | `$challenge-me` Every new customer should start with a free trial. |
 | [video-editor](video-editor/SKILL.md) | `/video-editor` Tighten this screen recording and replace my voice. |
 
 Interactive previews use T3 Code when available. Ticket creation requires Linear access. `pr-description` needs the GitHub CLI (`gh`), signed in.
