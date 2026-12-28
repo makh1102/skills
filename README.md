@@ -27,10 +27,10 @@ Interactive previews use T3 Code when available. Ticket creation requires Linear
 npx skills add makh1102/skills -a claude-code -g --skill video-editor
 ```
 
-`orchestration-mode` makes the model you talk to manage and review agents of another model. It needs T3 Code, which provides the delegation tools and the model tag. Install it for Claude Code:
+`orchestration-mode` makes the model you talk to manage and review agents of another model. It needs T3 Code, which provides the delegation tools and the model tag. Without a tag, Claude manages `codex/gpt-6.2-sol` agents and Codex manages `claudeAgent/claude-sonnet-5-6` agents. Install it for both:
 
 ```sh
-npx skills add makh1102/skills -a claude-code -g --skill orchestration-mode
+npx skills add makh1102/skills -a claude-code codex -g --skill orchestration-mode
 ```
 
 For a pre-implementation interview, install [Matt Pocock’s grill-me](https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me) separately.

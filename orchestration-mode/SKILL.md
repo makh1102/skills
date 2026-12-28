@@ -1,7 +1,7 @@
 ---
 name: orchestration-mode
-description: Manage agents of a chosen model to do a job instead of doing it yourself - brief them, review their code, verify and report. Use when the user invokes orchestration mode, usually with a model tag such as model:codex/gpt-6.2-sol, or asks you to orchestrate agents for a task.
-argument-hint: model:<provider>/<model> [the job]
+description: Manage agents of a chosen model to do a job instead of doing it yourself - brief them, review their code, verify and report. Use when the user invokes orchestration mode, with or without a model tag such as model:codex/gpt-6.2-sol, or asks you to orchestrate agents for a task.
+argument-hint: "[model:<provider>/<model>] [the job]"
 ---
 
 # Orchestration mode
@@ -12,7 +12,10 @@ You manage the job. Agents of the chosen model do it. The mode stays on for the 
 
 Read `model:<provider>/<model>` from the request. Several tags mean several models: use each for the role the user names, or ask which does what if that is unclear.
 
-- No tag: reuse the thread's last one. If there is none, ask.
+- No tag: reuse the thread's last one. If there is none, use the default for the model you are, without asking:
+  - you run on Codex: `model:claudeAgent/claude-sonnet-5-6`
+  - you run on Claude or anything else: `model:codex/gpt-6.2-sol`
+- Name the model you use when you tell the user who is doing what.
 - Before the first delegation, call `orchestrator_capabilities` and check that the model can run.
 - If it is unavailable, say so and stop. Never switch models, or do the work yourself instead, without asking.
 
