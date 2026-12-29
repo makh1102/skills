@@ -3,7 +3,7 @@
 Install the main skills globally for Codex with the skills CLI.
 
 ```sh
-npx skills add makh1102/skills -a codex -g --skill coding explore-ui investigate handoff linear-ticket pr-description challenge-me animate-flow
+npx skills add makh1102/skills -a codex -g --skill coding explore-ui investigate handoff linear-ticket pr-description challenge-me animate-flow model-domain
 ```
 
 To install just one, keep only its name after `--skill`.
@@ -18,6 +18,7 @@ To install just one, keep only its name after `--skill`.
 | [pr-description](pr-description/SKILL.md) | `$pr-description` Write the description of my current PR. |
 | [challenge-me](challenge-me/SKILL.md) | `$challenge-me` Every new customer should start with a free trial. |
 | [animate-flow](animate-flow/SKILL.md) | `$animate-flow` Show how an order moves from checkout to delivery. |
+| [model-domain](model-domain/SKILL.md) | `$model-domain` What are books, copies and loans, and how do they relate? |
 | [video-editor](video-editor/SKILL.md) | `/video-editor` Tighten this screen recording and replace my voice. |
 | [orchestration-mode](orchestration-mode/SKILL.md) | `/orchestration-mode model:codex/gpt-6.2-sol` Build the settings page. |
 

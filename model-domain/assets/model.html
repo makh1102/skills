@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Database model</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.5 var(--font-sans,system-ui),sans-serif;color:var(--foreground)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:12.5px;color:var(--muted-foreground);margin-bottom:8px}.key i{display:inline-block;width:22px;height:0;border-top:2px solid var(--muted-foreground);vertical-align:4px;margin-right:7px}.key i.n{border-top:3px solid var(--info)}
+.wrap{overflow-x:auto}svg{display:block;width:100%;min-width:680px}
+text{fill:var(--foreground);font-size:12.5px}.t{font-size:15px;font-weight:600}.m{fill:var(--muted-foreground);font-size:12px}.c{font-size:12px;font-weight:600;fill:var(--muted-foreground)}.c.n{fill:var(--info)}
+.box{fill:var(--secondary);stroke:var(--border);stroke-width:1.5}.main{stroke:var(--foreground)}
+.ln{fill:none;stroke:var(--muted-foreground);stroke-width:1.6}.ln.n{stroke:var(--info);stroke-width:2.4}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13.5px}td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted-foreground);font-weight:500}td.n{color:var(--info);font-weight:600}td:nth-child(-n+2){white-space:nowrap}
+</style>
+<div class="key"><span><i></i>One-to-many</span><span><i class="n"></i>Many-to-many</span></div>
+<div class="wrap"><svg viewBox="0 0 820 260" role="img" aria-label="An author and a book are many-to-many; a book has many copies; a copy has many loans; a member has many loans">
+<path class="ln n" d="M150 70H260"/><text x="156" y="62" class="c n">many</text><text x="254" y="62" class="c n" text-anchor="end">many</text>
+<path class="ln" d="M390 70H500"/><text x="396" y="62" class="c">one</text><text x="494" y="62" class="c" text-anchor="end">many</text>
+<path class="ln" d="M565 105V165"/><text x="573" y="120" class="c">one</text><text x="573" y="158" class="c">many</text>
+<path class="ln" d="M390 200H500"/><text x="396" y="192" class="c">one</text><text x="494" y="192" class="c" text-anchor="end">many</text>
+<rect class="box" x="20" y="35" width="130" height="70" rx="10"/><text x="34" y="62" class="t">Author</text><text x="34" y="86" class="m">name</text>
+<rect class="box main" x="260" y="35" width="130" height="70" rx="10"/><text x="274" y="62" class="t">Book</text><text x="274" y="86" class="m">title</text>
+<rect class="box" x="500" y="35" width="130" height="70" rx="10"/><text x="514" y="62" class="t">Copy</text><text x="514" y="86" class="m">shelf</text>
+<rect class="box" x="500" y="165" width="130" height="70" rx="10"/><text x="514" y="192" class="t">Loan</text><text x="514" y="216" class="m">due date</text>
+<rect class="box" x="260" y="165" width="130" height="70" rx="10"/><text x="274" y="192" class="t">Member</text><text x="274" y="216" class="m">name</text></svg></div>
+<table><tr><th>Relation</th><th>Type</th><th>In words</th></tr>
+<tr><td>Author – Book</td><td class="n">Many-to-many</td><td>A book can have two authors; an author can write many books.</td></tr>
+<tr><td>Book – Copy</td><td>One-to-many</td><td>The library owns three copies of The Herb Book.</td></tr>
+<tr><td>Copy – Loan</td><td>One-to-many</td><td>A copy is borrowed many times. A new copy has no loans.</td></tr>
+<tr><td>Member – Loan</td><td>One-to-many</td><td>A member has many loans.</td></tr></table>
