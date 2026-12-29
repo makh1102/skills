@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Animated process diagram</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.45 var(--font-sans,system-ui),sans-serif;color:var(--foreground,#111)}
+svg{display:block;width:100%;height:auto}
+text{fill:var(--foreground,#111);font-size:15px}.h{font-size:21px;font-weight:600}.s{fill:var(--muted-foreground,#666);font-size:13px}
+.b{fill:var(--secondary,#f3f3f3);stroke:var(--border,#ccc);stroke-width:1.5}
+.info{stroke:var(--info,#2563eb);stroke-width:2.5}.ok{stroke:var(--success,#15803d);stroke-width:2.5}.warn{stroke:var(--warning,#b45309);stroke-width:2.5}
+.tw{fill:var(--warning,#b45309);font-weight:600}.tok{fill:var(--success,#15803d);font-weight:600}.ti{fill:var(--info,#2563eb);font-weight:600}
+.ln{fill:none;stroke:var(--muted-foreground,#666);stroke-width:1.8}
+g[data-at]{opacity:0}
+.bar{display:flex;gap:10px;align-items:center;margin-top:8px}
+button{font:inherit;color:inherit;background:var(--secondary,#f3f3f3);border:1px solid var(--border,#ccc);border-radius:8px;padding:5px 14px;cursor:pointer;min-width:74px}
+input{flex:1}
+</style>
+<svg id="v" viewBox="0 0 760 430" role="img" aria-label="Describe the whole process here in one or two sentences."></svg>
+<div class="bar"><button id="p">Pause</button><input id="r" type="range" min="0" step="0.1" value="0" aria-label="Time"><span class="s" id="c"></span></div>
+<script>
+const D=14; // length in seconds
+const svg=document.getElementById('v');let out='';
+const T=(x,y,s,c='',a='start')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const B=(x,y,w,h,c='')=>`<rect class="b ${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>`;
+const A=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${x2-9*Math.cos(a+d)} ${y2-9*Math.sin(a+d)}`;return `<path class="ln" d="M${x1} ${y1}L${x2} ${y2}M${p(.45)}L${x2} ${y2}L${p(-.45)}"/>`};
+const G=(at,end,html,dx=0,dy=14)=>out+=`<g data-at="${at}" data-end="${end}" data-dx="${dx}" data-dy="${dy}">${html}</g>`;
+const head=(at,end,t,s)=>G(at,end,T(380,34,t,'h','middle')+T(380,58,s,'s','middle'),0,0);
+
+// Sample scenes: replace them.
+head(0,7,'Today','One queue for every order');
+G(.5,7,B(90,160,200,70)+T(190,200,'3 orders arrive','','middle'));
+G(2,7,A(294,195,466,195)+B(470,160,200,70,'warn')+T(570,200,'One queue','tw','middle'),-14,0);
+G(3.5,7,T(380,320,'The urgent order waits behind the others.','tw','middle'));
+
+head(7,99,'The whole flow','Blue boxes are new');
+const bx=(at,x,c,a,b)=>G(at,99,B(x,160,180,70,c)+T(x+90,190,a,'','middle')+T(x+90,212,b,'s','middle'));
+bx(7.5,40,'','1. Order','as today');bx(8.5,290,'info','2. Check','is it urgent?');bx(9.5,540,'','3. Queue','urgent first');
+G(8.5,99,A(224,195,286,195),0,0);G(9.5,99,A(474,195,536,195),0,0);
+
+svg.innerHTML=out;
+const gs=[...svg.querySelectorAll('g[data-at]')],r=document.getElementById('r'),p=document.getElementById('p'),c=document.getElementById('c');
+let t=0,run=true,last=null;
+r.max=D;
+function show(){for(const g of gs){const a=+g.dataset.at,e=+g.dataset.end,k=t>=e?0:Math.max(0,Math.min(1,(t-a)/.6)),q=(1-k)**3;g.style.opacity=k;g.setAttribute('transform',`translate(${g.dataset.dx*q} ${g.dataset.dy*q})`)}r.value=t;c.textContent=Math.floor(t)+'s / '+D+'s'}
+function tick(n){if(last!==null&&run){t+=(n-last)/1000;if(t>=D){t=D;run=false;p.textContent='Replay'}}last=n;show();requestAnimationFrame(tick)}
+p.onclick=()=>{if(t>=D){t=0;run=true}else run=!run;p.textContent=run?'Pause':'Play'};
+r.oninput=()=>{t=+r.value;run=false;p.textContent=t>=D?'Replay':'Play';show()};
+window.restart=()=>{t=0;run=true;last=null;p.textContent='Pause'};
+show();requestAnimationFrame(tick);
+</script>
